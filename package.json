@@ -30,5 +30,8 @@
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
     "typescript": "^5.6.3"
+  },
+  "allowScripts": {
+    "sharp@0.33.5": true
   }
 }
