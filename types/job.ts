@@ -23,6 +23,13 @@ export const WORK_MODES = ["On-site", "Hybrid", "Remote"] as const;
 export const EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Internship"] as const;
 export const APPLY_METHODS = ["link", "email"] as const;
 
+export const SKILL_LEVELS = ["Beginner", "Intermediate", "Advanced"] as const;
+
+export interface SkillRequirement {
+  name: string;
+  level: (typeof SKILL_LEVELS)[number];
+}
+
 export type WorkMode = (typeof WORK_MODES)[number];
 export type EmploymentType = (typeof EMPLOYMENT_TYPES)[number];
 export type ApplyMethod = (typeof APPLY_METHODS)[number];
@@ -46,6 +53,8 @@ export interface Job extends JobInput {
   /** The employer who created it. Only they can change it. */
   employerId: string;
   company: string;
+  /** Edited separately from the other details (user story #9). */
+  skills?: SkillRequirement[];
   /** Milliseconds since 1970 (UTC). */
   createdAt: number;
   updatedAt: number;

@@ -1,6 +1,7 @@
 import type { Firestore } from "firebase-admin/firestore";
 import { JOB_ID_PATTERN, validateJobInput } from "@/lib/jobValidation";
 import { RepositoryError } from "@/lib/repositories/errors";
+import { validateSkills } from "@/lib/skillValidation";
 import { JOB_COLLECTIONS, type Employer, type Job, type JobDoc, type JobInput } from "@/types/job";
 
 const MISSING = "That job listing wasn't found.";
@@ -55,6 +56,13 @@ export class JobRepository {
 
   async updateJob(employer: Employer, jobId: string, input: unknown): Promise<Job> {
     return this.changeOwnJob(employer, jobId, checked(input));
+  }
+
+  /** Replaces the skill requirements on a listing this employer created (user story #9). */
+  async updateSkills(employer: Employer, jobId: string, input: unknown): Promise<Job> {
+    const result = validateSkills(input);
+    if (!result.ok) throw new RepositoryError("invalid-input", result.error, { skills: result.error });
+    return this.changeOwnJob(employer, jobId, { skills: result.value });
   }
 
   /**

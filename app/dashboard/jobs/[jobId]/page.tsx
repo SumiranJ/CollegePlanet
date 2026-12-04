@@ -28,6 +28,12 @@ export default async function JobPage({ params }: { params: Promise<{ jobId: str
         <ul>{job.duties.map((d, i) => <li key={i}>{d}</li>)}</ul>
         <h2>Requirements</h2>
         <ul>{job.requirements.map((r, i) => <li key={i}>{r}</li>)}</ul>
+        {job.skills && job.skills.length > 0 && (
+          <>
+            <h2>Skills</h2>
+            <ul>{job.skills.map((s) => <li key={s.name}>{s.name} ({s.level})</li>)}</ul>
+          </>
+        )}
         {href && (
           <p>
             <a className="apply-button" href={href} target={job.applyMethod === "link" ? "_blank" : undefined} rel="noopener noreferrer">

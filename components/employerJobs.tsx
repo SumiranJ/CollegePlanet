@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import SkillEditor from "@/components/skillEditor";
 import { validateJobInput, type JobErrors } from "@/lib/jobValidation";
 import { EMPLOYMENT_TYPES, WORK_MODES, type Job, type JobInput } from "@/types/job";
 
@@ -35,6 +36,7 @@ export default function EmployerJobs({ initialJobs, loadError }: Props) {
   const [error, setError] = useState<string | null>(loadError ?? null);
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [skillsFor, setSkillsFor] = useState<Job | undefined>();
 
   function open(job?: Job) {
     setEditing(job);
@@ -127,12 +129,24 @@ export default function EmployerJobs({ initialJobs, loadError }: Props) {
                   <button type="button" className="secondary" disabled={busy} onClick={() => open(job)} aria-label={`Edit ${job.title}`}>
                     Edit
                   </button>
+                  <button type="button" className="secondary" disabled={busy} onClick={() => setSkillsFor(job)} aria-label={`Skills for ${job.title}`}>
+                    Skills
+                  </button>
                 </div>
               </li>
             ))}
           </ul>
         )}
       </section>
+
+      {skillsFor && (
+        <SkillEditor
+          key={skillsFor.id}
+          job={skillsFor}
+          onClose={() => setSkillsFor(undefined)}
+          onSaved={(saved) => setJobs((list) => list.map((j) => (j.id === saved.id ? saved : j)))}
+        />
+      )}
 
       <section className="card">
         <form className="saved-form job-form" onSubmit={handleSubmit} noValidate aria-label="Job listing">
