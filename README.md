@@ -119,3 +119,10 @@ tests/                     Jest tests
 
 - **GitHub Copilot** in VS Code was used during development.
 - **Figma MCP server** is configured in `.mcp.json` and `mcp.json` (`https://mcp.figma.com/mcp`) so Copilot can read the [Figma prototype](https://www.figma.com/proto/HyoVyU61fFMM1yVerqXVEF/College-Planet-Prototype).
+
+## AI Use Disclaimer
+* ***Solution inquiry, and password inquiry** ClaudeAI was used while searching for examples and methods to implement the password complexity logic. Specifically with hints on how to ensure that, when two users have the same password, that it wouldn't cause any errors or bugs as the user experience flowed.
+
+
+## Sources for student road-maps
+* ***For this assignment, we used UNCC's career page**, https://career.charlotte.edu/students/explore-majors, for the building of the student road-maps for the career tracker.##*
