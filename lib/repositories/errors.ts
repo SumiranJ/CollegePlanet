@@ -1,5 +1,3 @@
-import type { FieldErrors } from "@/lib/roadmapValidation";
-
 export type RepositoryErrorCode = "invalid-input" | "not-found" | "already-exists" | "unavailable";
 
 const STATUS: Record<RepositoryErrorCode, number> = {
@@ -16,7 +14,7 @@ export class RepositoryError extends Error {
   constructor(
     readonly code: RepositoryErrorCode,
     message: string,
-    readonly fieldErrors?: FieldErrors,
+    readonly fieldErrors?: Partial<Record<string, string>>,
   ) {
     super(message);
     this.name = "RepositoryError";

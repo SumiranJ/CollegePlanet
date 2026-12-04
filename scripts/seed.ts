@@ -1,5 +1,5 @@
 /**
- * Seeds Firestore with the career role catalog and the demo student profiles.
+ * Seeds Firestore with the career role catalog, the demo student profiles and their logins.
  *
  *   npm run seed            seeds the local emulator (FIRESTORE_EMULATOR_HOST from .env)
  *   npm run seed -- --prod  seeds the real database (needs GOOGLE_APPLICATION_CREDENTIALS)
@@ -16,8 +16,8 @@ async function main() {
   if (prod) delete process.env.FIRESTORE_EMULATOR_HOST;
 
   const target = prod ? `project ${projectId()}` : `emulator at ${process.env.FIRESTORE_EMULATOR_HOST}`;
-  const { roles, profiles } = await seedDatabase(getDb());
-  console.log(`Seeded ${roles} roles and ${profiles} student profiles into the ${target}.`);
+  const { roles, profiles, accounts } = await seedDatabase(getDb());
+  console.log(`Seeded ${roles} roles, ${profiles} student profiles and ${accounts} demo logins into the ${target}.`);
 }
 
 main().catch((err) => {

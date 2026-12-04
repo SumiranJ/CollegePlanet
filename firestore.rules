@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// CollegePlanet Firestore rules (Sprint 2).
+// CollegePlanet Firestore rules (Sprint 2, login security collections added in Sprint 3).
 //
 // The Next.js server talks to Firestore with the Admin SDK, which is trusted and
 // skips these rules; it checks the signed session cookie before every read or
@@ -39,6 +39,18 @@ service cloud.firestore {
           && request.resource.data.note is string
           && request.resource.data.note.size() <= 280;
       }
+    }
+
+    // Login security (Sprint 3): password hashes, failed-attempt counters and used CAPTCHA
+    // challenges. Only the server (Admin SDK) may touch these; no client can read or write them.
+    match /accounts/{username} {
+      allow read, write: if false;
+    }
+    match /loginAttempts/{username} {
+      allow read, write: if false;
+    }
+    match /captchaUsed/{challengeId} {
+      allow read, write: if false;
     }
 
     // Deny anything not matched above.

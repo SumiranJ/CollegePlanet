@@ -1,4 +1,5 @@
-import type { LoginRequest } from "@/types/auth";
+import type { LoginRequest, SignupRequest } from "@/types/auth";
+import { validateNewPassword } from "@/lib/security/passwordPolicy";
 
 // Shared by the login form (browser) and the login API (server), so it must not import server-only code.
 export const USERNAME_PATTERN = /^[a-zA-Z0-9._-]{3,32}$/;
@@ -13,4 +14,37 @@ export function validateLoginInput(input: Partial<LoginRequest>): string | null 
   if (!USERNAME_PATTERN.test(username)) return "Usernames are 3 to 32 letters, numbers, dots, dashes or underscores.";
   if (password.length < 8) return "Passwords are at least 8 characters.";
   return null;
+}
+
+// ---- Sign-up (Sprint 3) ----
+
+/** School email domains that can sign up. */
+export const SCHOOL_EMAIL_PATTERN = /^[a-z0-9._%+-]+@(charlotte\.edu|uncc\.edu)$/i;
+
+export type SignupField = "name" | "email" | "username" | "major" | "password" | "confirmPassword" | "newPasswordConfirmed" | "captchaAnswer";
+export type SignupErrors = Partial<Record<SignupField, string>>;
+
+/** Checks the sign-up form. Returns an error per field; an empty object means it is valid. */
+export function validateSignupInput(input: Partial<SignupRequest>): SignupErrors {
+  const errors: SignupErrors = {};
+  const name = (input.name ?? "").trim();
+  const email = (input.email ?? "").trim();
+  const username = (input.username ?? "").trim();
+  const major = (input.major ?? "").trim();
+  const password = input.password ?? "";
+
+  if (name.length < 2 || name.length > 60) errors.name = "Enter your name (2 to 60 characters).";
+  if (!SCHOOL_EMAIL_PATTERN.test(email)) errors.email = "Use your UNC Charlotte email (ends in @charlotte.edu).";
+  if (!USERNAME_PATTERN.test(username)) errors.username = "Usernames are 3 to 32 letters, numbers, dots, dashes or underscores.";
+  if (!major || major.length > 60) errors.major = "Enter your major.";
+
+  const passwordError = validateNewPassword(password, { username, email, name });
+  if (passwordError) errors.password = passwordError;
+  if (!input.confirmPassword) errors.confirmPassword = "Type your password again.";
+  else if (input.confirmPassword !== password) errors.confirmPassword = "The passwords don't match.";
+  if (input.newPasswordConfirmed !== true) {
+    errors.newPasswordConfirmed = "Confirm this is a new password just for CollegePlanet, not your NinerNET password.";
+  }
+  if (!(input.captchaAnswer ?? "").trim()) errors.captchaAnswer = "Answer the math question.";
+  return errors;
 }

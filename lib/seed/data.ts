@@ -1,3 +1,4 @@
+import type { AccountDoc } from "@/types/auth";
 import type { CareerRoleDoc } from "@/types/roadmap";
 
 /** The 10 career roles from the Career Roadmap Planner prototype (median pay from the prototype's sample data). */
@@ -19,3 +20,14 @@ export const SEED_PROFILES = {
   s1: { username: "jalvarez", name: "Jordan Alvarez", email: "jalvarez@charlotte.edu", major: "Information Systems" },
   s2: { username: "athompson", name: "Aisha Thompson", email: "athompson@charlotte.edu", major: "Kinesiology" },
 } as const;
+
+/**
+ * Login accounts for the demo students (Sprint 3), stored in accounts/{username}.
+ * Both demo passwords are "Roadmap-Ready-42!", which meets the CollegePlanet password rules.
+ * Only the bcrypt hash is stored.
+ */
+export const DEMO_PASSWORD_HASH = "$2a$10$0AhYZgZnxRxG53eN7yuMDeQayKCSqbdbiMGtyV7j2n/iXcHpTZ0xq";
+
+export const SEED_ACCOUNTS: Record<string, Omit<AccountDoc, "createdAt" | "passwordChangedAt">> = Object.fromEntries(
+  Object.entries(SEED_PROFILES).map(([uid, p]) => [p.username, { uid, ...p, passwordHash: DEMO_PASSWORD_HASH }]),
+);

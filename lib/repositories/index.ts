@@ -3,6 +3,7 @@ import { RoleCatalogRepository } from "@/lib/repositories/roleCatalogRepository"
 import { SavedRoleRepository } from "@/lib/repositories/savedRoleRepository";
 
 export { RepositoryError } from "@/lib/repositories/errors";
+export { AccountRepository } from "@/lib/repositories/accountRepository";
 export { RoleCatalogRepository, SavedRoleRepository };
 
 /** Repositories wired to the app's Firestore client. API routes use these. */
